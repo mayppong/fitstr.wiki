@@ -6,13 +6,30 @@ Work in Progress
 
 #### Create Movement
 
- - Create Movement ~/create_movement
+API to create new movements.
+
+METHOD: PUT
+
+_example URL_
+
+** Request Params**
+
+| Paramater | Type | Description | Required |
+| --- | --- | --- | --- |
+| name | string | Title | Yes |
+| description | text | Description of movement | No |
+ 
+parent_id:references:movements name:string description:text creator_id:references:users
+
+**Responses**
+
+| Response Field | Type | Description | Notes |
+| --- | --- | --- | --- |
+
 
 #### List Movements
 
 API that returns existing movements. If it's provided with an id it will only return movements with that matching id. If id is left blank it will return all movements.
-
- - List Movements ~/list_movements
 
 Method: GET
 
@@ -30,17 +47,47 @@ _example URL_
 | --- | --- | --- | --- |
 | id | int | Unique id | - |
 | name | string | Title | - |
-| description | string | Description of movement |
+| description | text | Description of movement |
+| created_at | timestamp | When the object was created |
+| updated_at | timestamp | When the object was last updated |
+
 
 #### Edit Movement
 
- - Edit Movement ~/edit_movement
+METHOD: POST
+
+_example URL_
+
+** Request Params**
+
+| Paramater | Type | Description | Required |
+| --- | --- | --- | --- |
+
+**Responses**
+
+| Response Field | Type | Description | Notes |
+| --- | --- | --- | --- |
+
+
 
 #### Delete Movement
 
- - Delete Movement ~/delete_movement
+METHOD: DELETE
+
+_example URL_
+
+** Request Params**
+
+| Paramater | Type | Description | Required |
+| --- | --- | --- | --- |
+
+**Responses**
+
+| Response Field | Type | Description | Notes |
+| --- | --- | --- | --- |
 
 
+---
 
 
 ### Workouts
