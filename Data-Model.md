@@ -17,23 +17,23 @@ Activities context is used for modelling data points that could be tracked. Star
 Eventually, the context can add other activities to track such as drinking water, sleep, step counts, diet, or sport.
 
 ```
-mix phx.gen.html Activities.Exercises Movement movements --web Activities.Exercises \
+mix phx.gen.html Activities.Workouts Movement movements --web Activities.Workouts \
   parent_id:references:movements name:string description:text creator_id:references:users
-mix phx.gen.json Activities.Exercises Movement movements --web API.V1.Activities.Exercises --no-context --no-schema \
+mix phx.gen.json Activities.Workouts Movement movements --web API.V1.Activities.Workouts --no-context --no-schema \
   parent_id:references:movements name:string description:text creator_id:references:users
 
-mix phx.gen.html Activities.Exercises Workout workouts --web Activities.Exercises \
-  parent_id:references:workouts name:string description:text creator_id:references:users \
-  interval:decimal round:integer time:decimal \
-  note:text
-mix phx.gen.json Activities.Exercises Workout workouts --web API.V1.Activities.Exercises --no-context --no-schema \
-  parent_id:references:workouts name:string description:text creator_id:references:users \
-  interval:decimal round:integer time:decimal \
-  note:text
+mix phx.gen.html Activities.Workouts Workout workouts --web Activities.Workouts \
+  parent_id:references:workouts workout_id:references:workouts movement_id:references:movements order:integer \
+  name:string description:text creator_id:references:users \
+  interval:decimal round:decimal time:decimal \
+  distance:decimal energy:decimal repetition:decimal weight:decimal
+mix phx.gen.json Activities.Workouts Workout workouts --web API.V1.Activities.Workouts --no-context --no-schema \
+  parent_id:references:workouts workout_id:references:workouts movement_id:references:movements order:integer \
+  name:string description:text creator_id:references:users \
+  interval:decimal round:decimal time:decimal \
+  distance:decimal energy:decimal repetition:decimal weight:decimal
 
-mix phx.gen.context Activities.Exercises WorkoutMovement workout_movements \
-  workout_id:references:workouts movement_id:references:movements order:integer \
-  distance:decimal energy:decimal interval:decimal repetition:decimal time:decimal weight:decimal
+
 
 # mix phx.gen.html Activities Lifestyle lifestyles \ # ["drink water", "sleep", "meditate", "mobilize"]
 #  name:string description:text creator_id:references:users
@@ -52,32 +52,19 @@ The Journal context is the tracking system. The context models the performance o
 #   note:text
 
 mix phx.gen.html Journals Workout journal_workouts --web Journals \
-  parent_id:references:journal_workouts \
   user_id:references:users \
-  workout_id:references:workouts \
-  interval:decimal round:decimal repetition:integer time:decimal \
+  parent_id:references:journal_workouts workout_id:references:workouts movement_id:references:movements \
+  interval:decimal round:decimal time:decimal \
+  distance:decimal energy:decimal repetition:decimal weight:decimal \
   note:text
 mix phx.gen.json Journals Workout journal_workouts --web API.V1.Journals --no-context --no-schema \
-  parent_id:references:journal_workouts \
   user_id:references:users \
-  workout_id:references:workouts \
-  interval:decimal round:decimal repetition:integer time:decimal \
+  parent_id:references:journal_workouts workout_id:references:workouts movement_id:references:movements \
+  interval:decimal round:decimal time:decimal \
+  distance:decimal energy:decimal repetition:decimal weight:decimal \
   note:text
 
-mix phx.gen.html Journals Movement journal_movements --web Journals \
-  user_id:references:users \
-  journal_workout_id:references:journal_workouts \
-  workout_movement_id:references:workout_movements \
-  movement_id:references:movements \
-  distance:decimal energy:decimal interval:decimal repetition:decimal time:decimal weight:decimal \
-  note:text
-mix phx.gen.json Journals Movement journal_movements --web API.V1.Journals --no-context --no-schema \
-  user_id:references:users \
-  journal_workout_id:references:journal_workouts \
-  workout_movement_id:references:workout_movements \
-  movement_id:references:movements \
-  distance:decimal energy:decimal interval:decimal repetition:decimal time:decimal weight:decimal \
-  note:text
+
 
 # mix phx.gen.html Journals Lifestyle journal_lifestyles --web Journals \
 #  user_id:references:users
