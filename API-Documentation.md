@@ -81,6 +81,7 @@ _example URL_
 #### Edit Movement
 
 Endpoint to update an existing movement.
+
 METHOD: PUT
 
 _example URL_
