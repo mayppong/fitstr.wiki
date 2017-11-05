@@ -2,89 +2,125 @@
 
 Work in Progress
 
+### Reponses
+
+All API endpoints will communicate following standard HTTP protocol.
+
+### Authorization
+
+At this point there is no API authorization implemented.
+
+
+
+
 ### Movements
+
+#### Movement Object
+
+| Field Name  | Type | Description |
+| ---         | --- | --- |
+| movement_id | int | unique id |
+| parent_id   | int | used to group similar movements |
+| name        | string | title |
+| description | text | description of movement |
+| created_at  | timestamp | when the object was created |
+| updated_at  | timestamp | when the object was last updated |
+
+
+
 
 #### Create Movement
 
-API to create new movements.
-
-METHOD: PUT
-
-_example URL_
-
-** Request Params**
-
-| Paramater | Type | Description | Required |
-| --- | --- | --- | --- |
-| name | string | Title | Yes |
-| description | text | Description of movement | No |
- 
-parent_id:references:movements name:string description:text creator_id:references:users
-
-**Responses**
-
-| Response Field | Type | Description | Notes |
-| --- | --- | --- | --- |
-
-
-#### List Movements
-
-API that returns existing movements. If it's provided with an id it will only return movements with that matching id. If id is left blank it will return all movements.
-
-Method: GET
-
-_example URL_
-
-**Request Params**
-
-| Paramater | Type | Description | Required |
-| --- | --- | --- | --- |
-| id | int | Unique id for a movement | No |
-
-**Responses**
-
-| Response Field | Type | Description | Notes |
-| --- | --- | --- | --- |
-| id | int | Unique id | - |
-| name | string | Title | - |
-| description | text | Description of movement |
-| created_at | timestamp | When the object was created |
-| updated_at | timestamp | When the object was last updated |
-
-
-#### Edit Movement
+Endpoint to create a new movement.
 
 METHOD: POST
 
 _example URL_
 
-** Request Params**
+**Request**
+
+| Parameter | Type | Description | Required |
+| --- | --- | --- | --- |
+| parent_id | int | parent movement type | no |
+| name | string | title | yes |
+| description | text | description of movement | no |
+
+**Response**
+
+| Response Field | Type | Description |
+| --- | --- | --- |
+| movement_id | int | unique id |
+| movement object | - | the entire movement object |
+
+The movement_id will be automatically created and assigned as part of the request.
+
+
+
+#### List Movements
+
+Endpoint to request movement(s). If it's provided with an id it will return matching movements. If id is left blank it will return all movements.
+
+Method: GET
+
+_example URL_
+
+**Request**
+
+| Parameter | Type | Description | Required |
+| --- | --- | --- | --- |
+| movement_id | int | unique id | No |
+
+**Response**
+
+| Response Field | Type | Description |
+| --- | --- | --- |
+| movement object | - | the entire movement object |
+
+
+
+#### Edit Movement
+
+Endpoint to update an existing movement.
+METHOD: PUT
+
+_example URL_
+
+**Request**
 
 | Paramater | Type | Description | Required |
 | --- | --- | --- | --- |
+| movement_id | int | unique id | yes |
+| parent_id   | int | used to group similar movements | no |
+| name        | string | title | no |
+| description | text | description of movement |  no |
 
-**Responses**
 
-| Response Field | Type | Description | Notes |
-| --- | --- | --- | --- |
+**Response**
+
+| Response Field | Type | Description |
+| --- | --- | --- |
+| movement object | - | the entire movement object |
 
 
 
 #### Delete Movement
+Endpoint to delete a movement. The only thing returned will be a success or failure message.
 
 METHOD: DELETE
 
 _example URL_
 
-** Request Params**
+**Request**
 
 | Paramater | Type | Description | Required |
 | --- | --- | --- | --- |
+| movement_id | int | unique id | yes |
 
-**Responses**
+**Response**
 
-| Response Field | Type | Description | Notes |
-| --- | --- | --- | --- |
+| Response Field | Type | Description |
+| --- | --- | --- |
+| N / A | - | - |
 
 
 ---
